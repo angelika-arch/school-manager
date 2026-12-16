@@ -38,4 +38,13 @@ describe('parseCommand', () => {
       args: [],
     });
   });
+  test('keeps quoted arguments together', () => {
+    expect(parseCommand('COURSE ADD "Intro to JavaScript" 2027-02-01')).toEqual(
+      {
+        command: 'COURSE',
+        subcommand: 'ADD',
+        args: ['Intro to JavaScript', '2027-02-01'],
+      }
+    );
+  });
 });
