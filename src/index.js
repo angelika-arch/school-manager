@@ -1,6 +1,34 @@
-import { parseCommand } from "./command-parser.js";
+import promptSync from 'prompt-sync';
+import chalk from 'chalk';
+import { parseCommand } from './command-parser.js';
+import { handleTraineeCommand } from './traineeCommands.js';
 
-// This is the entry point of your application. 
-// Ask user for input, parse the command, and call the appropriate function from courseCommands.js or traineeCommands.js based on the command.
+const prompt = promptSync({ sigint: true });
 
-console.log('Hello world');
+console.log('School Management CLI');
+console.log('Type QUIT or q to exit.');
+
+while (true) {
+  const userInput = prompt('> ');
+
+  if (userInput == null) {
+    break;
+  }
+
+  const parsed = parseCommand(userInput);
+
+  if (!parsed) {
+    console.log(chalk.red('ERROR: Invalid command'));
+    continue;
+  }
+
+  if (parsed.command === 'QUIT') {
+    break;
+  }
+
+  if (parsed.command === 'TRAINEE') {
+    handleTraineeCommand(parsed.subcommand, parsed.args);
+    continue;
+  }
+  console.log(chalk.red('ERROR: Invalid command'));
+}
