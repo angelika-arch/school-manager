@@ -13,6 +13,7 @@ export function parseCommand(userInput) {
     return { command: 'QUIT', subcommand: null, args: [] };
   }
 
+  // Keeps quoted arguments together, even if they contain spaces.
   const parts = trimmed.match(/"[^"]*"|\S+/g) || [];
 
   const cleanParts = parts.map((part) => {

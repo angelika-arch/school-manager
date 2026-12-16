@@ -1,6 +1,7 @@
 import chalk from 'chalk';
 import { saveTraineeData, loadTraineeData } from './storage.js';
 
+// Generates a unique random ID that is not already in use.
 export function generateId(existingIds) {
   const used = new Set(existingIds);
   let id;
@@ -28,6 +29,7 @@ export function validateUpdateArgs(args) {
   return null;
 }
 
+// Sorts trainees by last name and then by first name.
 export function sortTraineesByName(trainees) {
   return [...trainees].sort((a, b) => {
     const byLastName = a.lastName.localeCompare(b.lastName);
