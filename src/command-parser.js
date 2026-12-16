@@ -13,11 +13,18 @@ export function parseCommand(userInput) {
     return { command: 'QUIT', subcommand: null, args: [] };
   }
 
-  const parts = trimmed.split(/\s+/);
+  const parts = trimmed.match(/"[^"]*"|\S+/g) || [];
+
+  const cleanParts = parts.map((part) => {
+    if (part.startsWith('"') && part.endsWith('"')) {
+      return part.slice(1, -1);
+    }
+    return part;
+  });
 
   return {
-    command: parts[0],
-    subcommand: parts[1] ?? null,
-    args: parts.slice(2),
+    command: cleanParts[0],
+    subcommand: cleanParts[1] ?? null,
+    args: cleanParts.slice(2),
   };
 }

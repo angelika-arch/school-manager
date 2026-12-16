@@ -30,23 +30,28 @@ export function saveTraineeData(trainee) {
 export function loadCourseData() {
   try {
     const data = fs.readFileSync(COURSE_DATA_FILE_PATH, 'utf8');
-    const courses = JSON.parse(data);
-
-    if (!Array.isArray(courses)) {
+    return JSON.parse(data);
+  } catch (error) {
+    if (error.code === 'ENOENT') {
       return [];
     }
 
-    return courses;
-  } catch (error) {
-    console.log(chalk.red('Error loading courses'));
+    console.error('Error loading courses:', error.message);
     return [];
   }
 }
 
 export function saveCourseData(courses) {
   try {
-    fs.writeFileSync(COURSE_DATA_FILE_PATH, JSON.stringify(courses, null, 2));
+    fs.writeFileSync(
+      COURSE_DATA_FILE_PATH,
+      JSON.stringify(courses, null, 2),
+      'utf8'
+    );
+
+    return true;
   } catch (error) {
-    console.log(chalk.red('Error saving courses'));
+    console.error('Error saving courses:', error.message);
+    return false;
   }
 }

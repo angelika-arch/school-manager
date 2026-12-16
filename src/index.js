@@ -2,6 +2,7 @@ import promptSync from 'prompt-sync';
 import chalk from 'chalk';
 import { parseCommand } from './command-parser.js';
 import { handleTraineeCommand } from './traineeCommands.js';
+import { handleCourseCommand } from './courseCommands.js';
 
 const prompt = promptSync({ sigint: true });
 
@@ -30,5 +31,11 @@ while (true) {
     handleTraineeCommand(parsed.subcommand, parsed.args);
     continue;
   }
+
+  if (parsed.command === 'COURSE') {
+    handleCourseCommand(parsed.subcommand, parsed.args);
+    continue;
+  }
+
   console.log(chalk.red('ERROR: Invalid command'));
 }
