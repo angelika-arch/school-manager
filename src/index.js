@@ -1,43 +1,41 @@
 import promptSync from 'prompt-sync';
-
+import chalk from 'chalk';
 import { parseCommand } from './command-parser.js';
-import { handleCourseCommand } from './courseCommands.js';
 import { handleTraineeCommand } from './traineeCommands.js';
+import { handleCourseCommand } from './courseCommands.js';
 
-const prompt = promptSync();
+const prompt = promptSync({ sigint: true });
 
-console.log('Welcome to School Management CLI!');
+console.log('School Management CLI');
+console.log('Type QUIT or q to exit.');
 
-let running = true;
+while (true) {
+  const userInput = prompt('> ');
 
-while (running) {
-  const userInput = prompt('Enter command: ');
+  if (userInput == null) {
+    break;
+  }
 
-  if (userInput.trim() === 'QUIT' || userInput.trim() === 'q') {
-    running = false;
-    console.log('Goodbye!');
+  const parsed = parseCommand(userInput);
+
+  if (!parsed) {
+    console.log(chalk.red('ERROR: Invalid command'));
     continue;
   }
 
-  const parsedCommand = parseCommand(userInput);
+  if (parsed.command === 'QUIT') {
+    break;
+  }
 
-  if (!parsedCommand) {
-    console.log('Invalid input. Please enter a command.');
+  if (parsed.command === 'TRAINEE') {
+    handleTraineeCommand(parsed.subcommand, parsed.args);
     continue;
   }
 
-  const { command, subcommand, args } = parsedCommand;
-
-  switch (command) {
-    case 'COURSE':
-      handleCourseCommand(subcommand, args);
-      break;
-
-    case 'TRAINEE':
-      handleTraineeCommand(subcommand, args);
-      break;
-
-    default:
-      console.log('Invalid command.');
+  if (parsed.command === 'COURSE') {
+    handleCourseCommand(parsed.subcommand, parsed.args);
+    continue;
   }
+
+  console.log(chalk.red('ERROR: Invalid command'));
 }
